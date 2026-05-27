@@ -4,14 +4,14 @@
 
 ## Service URLs
 
-| Service | URL | Notes |
-|---|---|---|
-| API (Swagger) | http://localhost:8080/swagger | REST API + interactive docs |
-| UI | http://localhost:3000 | Next.js frontend |
-| Hangfire | http://localhost:8080/hangfire | Admin only — job dashboard |
-| Seq Logs | http://localhost:5341 | Structured log viewer |
-| PostgreSQL | localhost:5433 | `psql -h localhost -p 5433 -U postgres` |
-| DynamoDB/SQS | localhost:5000 | Moto (local AWS emulator) |
+| Service       | URL                            | Notes                                   |
+| ------------- | ------------------------------ | --------------------------------------- |
+| API (Swagger) | http://localhost:8080/swagger  | REST API + interactive docs             |
+| UI            | http://localhost:3000          | Next.js frontend                        |
+| Hangfire      | http://localhost:8080/hangfire | Admin only — job dashboard              |
+| Seq Logs      | http://localhost:5341          | Structured log viewer                   |
+| PostgreSQL    | localhost:5433                 | `psql -h localhost -p 5433 -U postgres` |
+| DynamoDB/SQS  | localhost:5000                 | Moto (local AWS emulator)               |
 
 ---
 

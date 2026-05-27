@@ -13,23 +13,23 @@
 docker compose up --build
 ```
 
-| Service | URL | Notes |
-|---|---|---|
-| API | http://localhost:8080 | Swagger at `/swagger` |
-| UI | http://localhost:3000 | Next.js frontend |
-| Hangfire Dashboard | http://localhost:8080/hangfire | Admin only |
-| Seq Logs | http://localhost:5341 | Structured log viewer |
-| PostgreSQL | localhost:**5433** | Internal port 5432 |
-| DynamoDB/SQS | localhost:5000 | Moto emulator |
-| Redis | localhost:6379 | Cache + dedup |
-| Wiki (local) | http://localhost:3001 | Docusaurus dev server |
+| Service            | URL                            | Notes                 |
+| ------------------ | ------------------------------ | --------------------- |
+| API                | http://localhost:8080          | Swagger at `/swagger` |
+| UI                 | http://localhost:3000          | Next.js frontend      |
+| Hangfire Dashboard | http://localhost:8080/hangfire | Admin only            |
+| Seq Logs           | http://localhost:5341          | Structured log viewer |
+| PostgreSQL         | localhost:**5433**             | Internal port 5432    |
+| DynamoDB/SQS       | localhost:5000                 | Moto emulator         |
+| Redis              | localhost:6379                 | Cache + dedup         |
+| Wiki (local)       | http://localhost:3001          | Docusaurus dev server |
 
 ## Seed Credentials
 
-| Username | Password | Role |
-|---|---|---|
-| `admin` | `password` | Admin |
-| `user1` | `password` | User |
+| Username | Password   | Role  |
+| -------- | ---------- | ----- |
+| `admin`  | `password` | Admin |
+| `user1`  | `password` | User  |
 
 ---
 

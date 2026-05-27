@@ -6,16 +6,16 @@ InventoryAlert uses a **Lean Vertical Slice** approach. Business logic is co-loc
 
 ## Project Structure
 
-| Project | Responsibility | Key Namespaces |
-|---|---|---|
-| **InventoryAlert.Domain** | Pure entities, repository interfaces, DTOs, events, enums, and validators. Zero external dependencies. | `Domain.Entities`, `Domain.Interfaces`, `Domain.DTOs`, `Domain.Events`, `Domain.Validators` |
-| **InventoryAlert.Infrastructure** | EF Core (PostgreSQL), DynamoDB, FinnhubClient, SQS queue, Redis, and UnitOfWork. | `Infrastructure.Persistence`, `Infrastructure.External`, `Infrastructure.Messaging` |
-| **InventoryAlert.Api** | Thin REST controllers, service layer, FluentValidation, middleware, JWT auth, DI root. | `Api.Controllers`, `Api.Services`, `Api.Configuration`, `Api.Middleware` |
-| **InventoryAlert.Worker** | Hangfire jobs, SQS listener, SQS event handlers. | `Worker.ScheduledJobs`, `Worker.IntegrationEvents` |
-| **InventoryAlert.UnitTests** | xUnit + Moq + FluentAssertions. Covers all services, repositories. | - |
-| **InventoryAlert.IntegrationTests** | EF Core InMemory repository tests. | - |
-| **InventoryAlert.E2ETests** | Full HTTP roundtrip via RestSharp against running Docker stack. | - |
-| **InventoryAlert.ArchitectureTests** | NetArchTest: Domain must have zero imports from Infrastructure/Api/Worker. | - |
+| Project                              | Responsibility                                                                                         | Key Namespaces                                                                              |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------- |
+| **InventoryAlert.Domain**            | Pure entities, repository interfaces, DTOs, events, enums, and validators. Zero external dependencies. | `Domain.Entities`, `Domain.Interfaces`, `Domain.DTOs`, `Domain.Events`, `Domain.Validators` |
+| **InventoryAlert.Infrastructure**    | EF Core (PostgreSQL), DynamoDB, FinnhubClient, SQS queue, Redis, and UnitOfWork.                       | `Infrastructure.Persistence`, `Infrastructure.External`, `Infrastructure.Messaging`         |
+| **InventoryAlert.Api**               | Thin REST controllers, service layer, FluentValidation, middleware, JWT auth, DI root.                 | `Api.Controllers`, `Api.Services`, `Api.Configuration`, `Api.Middleware`                    |
+| **InventoryAlert.Worker**            | Hangfire jobs, SQS listener, SQS event handlers.                                                       | `Worker.ScheduledJobs`, `Worker.IntegrationEvents`                                          |
+| **InventoryAlert.UnitTests**         | xUnit + Moq + FluentAssertions. Covers all services, repositories.                                     | -                                                                                           |
+| **InventoryAlert.IntegrationTests**  | EF Core InMemory repository tests.                                                                     | -                                                                                           |
+| **InventoryAlert.E2ETests**          | Full HTTP roundtrip via RestSharp against running Docker stack.                                        | -                                                                                           |
+| **InventoryAlert.ArchitectureTests** | NetArchTest: Domain must have zero imports from Infrastructure/Api/Worker.                             | -                                                                                           |
 
 ### Dependency Direction
 
@@ -174,18 +174,18 @@ InventoryManagementSystem/
 
 ## Placement Decision Reference
 
-| Type | Belongs In |
-|---|---|
-| Entity class | `Domain/Entities/` |
-| Repository interface | `Domain/Interfaces/` |
-| Service interface (shared) | `Domain/Interfaces/` |
-| Request/Response DTO | `Domain/DTOs/` |
-| FluentValidation validator | `Domain/Validators/` |
-| SQS event payload | `Domain/Events/Payloads/` |
-| EF Core configuration | `Infrastructure/Persistence/Configurations/` |
-| Repository implementation | `Infrastructure/Persistence/Repositories/` |
-| Caching / Messaging impl | `Infrastructure/Caching/` or `Infrastructure/Messaging/` |
-| Controller | `Api/Controllers/` |
-| API-level service | `Api/Services/` |
-| Scheduled job | `Worker/ScheduledJobs/` |
-| SQS event handler | `Worker/IntegrationEvents/Handlers/` |
+| Type                       | Belongs In                                               |
+| -------------------------- | -------------------------------------------------------- |
+| Entity class               | `Domain/Entities/`                                       |
+| Repository interface       | `Domain/Interfaces/`                                     |
+| Service interface (shared) | `Domain/Interfaces/`                                     |
+| Request/Response DTO       | `Domain/DTOs/`                                           |
+| FluentValidation validator | `Domain/Validators/`                                     |
+| SQS event payload          | `Domain/Events/Payloads/`                                |
+| EF Core configuration      | `Infrastructure/Persistence/Configurations/`             |
+| Repository implementation  | `Infrastructure/Persistence/Repositories/`               |
+| Caching / Messaging impl   | `Infrastructure/Caching/` or `Infrastructure/Messaging/` |
+| Controller                 | `Api/Controllers/`                                       |
+| API-level service          | `Api/Services/`                                          |
+| Scheduled job              | `Worker/ScheduledJobs/`                                  |
+| SQS event handler          | `Worker/IntegrationEvents/Handlers/`                     |
